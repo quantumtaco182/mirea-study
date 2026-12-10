@@ -25,6 +25,9 @@ Account-specific access; no reuse mirror.
 `grades` reads current BRS points from each user report's «Сумма баллов» item.
 Course exclusions use `MIREA_COURSE_BLACKLIST` (an absolute JSON file path,
 ID → name), or the empty `$SKILL_ROOT/course-blacklist.json` default.
+The CLI loads `$SKILL_ROOT/.env` defaults; explicitly set environment
+variables win, including empty values. Keep `.env` private and Git-ignored;
+use literal absolute paths, not shell expansion. Never store login credentials there.
 Excluded courses are intentionally omitted from lists and coverage gaps;
 direct requests for their courses/assignments return `NOT_AVAILABLE`.
 Commands below are current defaults; verify against `--help` when they differ.

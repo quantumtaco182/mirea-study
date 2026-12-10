@@ -2,9 +2,11 @@ import { withBrowser } from './lib/browser.mjs';
 import { failure, operation, usage } from './lib/commands.mjs';
 import { withStage } from './lib/diagnostics.mjs';
 import { interactive } from './lib/interactive.mjs';
+import { loadEnvironment } from './lib/environment.mjs';
 
 const [command, ...args] = process.argv.slice(2);
 try {
+    loadEnvironment();
     if (command === 'interactive' && !args.length) {
         process.exitCode = await withStage('interactive', () => interactive());
     } else {

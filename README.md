@@ -20,6 +20,20 @@ The agent reads `SKILL.md` and resolves `SKILL_ROOT` from its location.
 
 ## Private settings
 
+The CLI loads optional `.env` defaults from this repository's root, regardless
+of the working directory. Existing environment variables take precedence,
+including explicitly empty values. `.env` is Git-ignored; create it locally
+when installing a fresh clone. For example:
+
+```dotenv
+MIREA_COURSE_BLACKLIST="/absolute/path/to/course-blacklist.json"
+MIREA_PROFILE="/absolute/path/to/private/browser"
+```
+
+Use literal paths: `~`, `$HOME`, and shell commands are not expanded.
+Do not put login credentials or verification codes in this file.
+Missing `.env` is allowed; an unreadable file produces `SETUP_REQUIRED`.
+
 The shipped `course-blacklist.json` is empty. Keep your exclusions outside
 this checkout, for example at `${XDG_CONFIG_HOME:-$HOME/.config}/mirea-study/course-blacklist.json`.
 Its format is a JSON object mapping decimal course IDs to nonempty names.
