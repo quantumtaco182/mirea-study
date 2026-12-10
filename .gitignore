@@ -1,0 +1,11 @@
+node_modules/
+.env*
+*.local.json
+*.log
+downloads/
+private/
+profiles/
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
